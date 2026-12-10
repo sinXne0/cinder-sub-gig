@@ -1,0 +1,13 @@
+{
+  "packs": [
+    {
+      "name": "Flipper Sub-GHz collection",
+      "version": "2026.12",
+      "url": "flipper-subghz.zip",
+      "sha256": "13b81648bb5c4bd88f0310b472cf34fd19a8d1506246a07ce93cd5f6fc128910",
+      "size": 10089974,
+      "count": 11252,
+      "note": "UberGuidoZ/Flipper Sub-GHz; authorized use only"
+    }
+  ]
+}
