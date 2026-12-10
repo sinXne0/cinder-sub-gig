@@ -3,10 +3,11 @@
     {
       "name": "Flipper Sub-GHz collection",
       "version": "2026.12",
-      "url": "flipper-subghz.zip",
-      "sha256": "13b81648bb5c4bd88f0310b472cf34fd19a8d1506246a07ce93cd5f6fc128910",
-      "size": 10089974,
-      "count": 11252,
+      "url": "flipper-subghz.jsonl",
+      "format": "jsonl",
+      "sha256": "7d3037087406a5340576c47f1cd65bbbca26570cdc97f65b12602d048b41684d",
+      "size": 23652048,
+      "count": 10790,
       "note": "UberGuidoZ/Flipper Sub-GHz; authorized use only"
     }
   ]

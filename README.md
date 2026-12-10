@@ -4,27 +4,30 @@ A single, deduplicated Flipper Zero Sub-GHz pack for the Cinder Payload Hub.
 
 ## Install in Cinder
 
-1. **Payloads → Hub → Sub-GHz packs**
-2. Catalog URL:
+**Payloads → Hub → Sub-GHz packs → Flipper Sub-GHz collection → Install**
+
+The default catalog is:
 
 ```text
 https://raw.githubusercontent.com/sinXne0/cinder-sub-gig/main/packs.json
 ```
 
-3. Select **Flipper Sub-GHz collection** → **Install**
-
-Cinder downloads the ZIP, verifies its SHA-256, imports every `.sub` file and
-skips duplicates by timing fingerprint.
+Cinder downloads the prebuilt JSONL bundle, verifies its SHA-256 and installs
+it as one bundle. No per-file decoding is needed on the device.
 
 ## Contents
 
-- `packs.json` — signed-integrity catalog (SHA-256 + size + count)
-- `flipper-subghz.zip` — 11,252 unique `.sub` files (~9.7 MiB)
+- `packs.json` — catalog (SHA-256, size, count, format)
+- `flipper-subghz.jsonl` — 10,790 fingerprint-unique signals (~23 MiB)
+- `flipper-subghz.zip` — source ZIP of 11,252 unique `.sub` files (~9.7 MiB)
 - `LICENSE-Flipper` — upstream license
 
 Source: [UberGuidoZ/Flipper](https://github.com/UberGuidoZ/Flipper) `Sub-GHz`
-(commit `9cc7b0c8e8f7fefece879b944c1324cb5c0cdf7a`), GPL-3.0. The ZIP preserves
-that attribution and license.
+(commit `9cc7b0c8e8f7fefece879b944c1324cb5c0cdf7a`), GPL-3.0.
+
+The ZIP and JSONL contain public signals; the JSONL is deduplicated by decoded
+timing fingerprint (fixed-code/RAW content), so it is slightly smaller than the
+file count.
 
 ## Rebuild
 
@@ -39,7 +42,8 @@ python3 tools/make-subghz-pack.py /tmp/flipper/Sub-GHz \
   --version 2026.12 --catalog packs.json
 ```
 
-The pack builder deduplicates by content and fills in SHA-256, size and count.
+For the prebuilt JSONL bundle, import the ZIP with Cinder's pack importer or
+generate a compact bundle from the same source.
 
 ## Authorized use only
 
